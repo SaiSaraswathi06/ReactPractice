@@ -1,15 +1,17 @@
 import React from "react";
 import ReactApexChart from "react-apexcharts";
+import { useState } from "react";
+import './Dashboard.css';
 
 const Dashboard = () => {
     const [state, setState] = React.useState({
           
             series: [{
-              name: 'series1',
-              data: [31, 40, 28, 51, 42, 109, 100]
+              name: 'Electronics',
+              data: [68, 75, 82, 70, 64, 77, 84, 91, 98, 94, 99, 106]
             }, {
-              name: 'series2',
-              data: [11, 32, 45, 32, 34, 52, 41]
+              name: 'Furniture',
+              data: [42, 46, 53, 50, 47, 55, 59, 63, 60, 67, 70, 76]
             }],
             options: {
               chart: {
@@ -23,12 +25,12 @@ const Dashboard = () => {
                 curve: 'smooth'
               },
               xaxis: {
-                type: 'datetime',
-                categories: ["2018-09-19T00:00:00.000Z", "2018-09-19T01:30:00.000Z", "2018-09-19T02:30:00.000Z", "2018-09-19T03:30:00.000Z", "2018-09-19T04:30:00.000Z", "2018-09-19T05:30:00.000Z", "2018-09-19T06:30:00.000Z"]
+                name : "monthly_sales",
+                categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
               },
               tooltip: {
                 x: {
-                  format: 'dd/MM/yy HH:mm'
+                  format: 'Monthly_Sales'
                 },
               },
             },
@@ -39,9 +41,9 @@ const Dashboard = () => {
   
 
   return (
-    <div>
+    <div className="parent">
             <div id="chart">
-                <ReactApexChart options={state.options} series={state.series} type="area" height={350} />
+                <div className = "area"><ReactApexChart options={state.options} series={state.series} type="area" height={350} width = {750}/></div>
               </div>
             <div id="html-dist"></div>
     </div>
